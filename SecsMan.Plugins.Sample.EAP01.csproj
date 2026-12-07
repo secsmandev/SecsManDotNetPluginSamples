@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Version>0.0.0.1</Version>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+    <SecsManSdkPath Condition="'$(SecsManSdkPath)' == ''">$(MSBuildThisFileDirectory)lib\SecsMan.Plugins.Sdk.dll</SecsManSdkPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MediatR" Version="12.5.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.0" />
+    <Reference Include="SecsMan.Plugins.Sdk">
+      <HintPath>$(SecsManSdkPath)</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="CheckSecsManSdkPath" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(SecsManSdkPath)')" Text="SECSMan plugin SDK not found at '$(SecsManSdkPath)'. Provide the matching SDK DLL or set SecsManSdkPath." />
+  </Target>
+
+</Project>
